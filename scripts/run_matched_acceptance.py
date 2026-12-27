@@ -220,7 +220,7 @@ def _check_4_operator_ratio_math(target: Path) -> tuple[bool, str]:
 
 def _check_5_riot_disclaimer(target: Path) -> tuple[bool, str]:
     missing = []
-    for rel in ("web/index.html", "README.md", "LICENSE"):
+    for rel in ("web/index.html", "README.md", "NOTICE.md"):
         p = target / rel
         if not p.exists():
             missing.append(rel)
@@ -228,7 +228,10 @@ def _check_5_riot_disclaimer(target: Path) -> tuple[bool, str]:
         norm = " ".join(p.read_text(encoding="utf-8", errors="ignore").split())
         if RIOT_DISCLAIMER_EXACT not in norm:
             missing.append(rel)
-    return (len(missing) == 0), ("OK" if not missing else f"missing exact disclaimer in {', '.join(missing)}")
+    lic = target / "LICENSE"
+    if not lic.exists() or not lic.read_text(encoding="utf-8", errors="ignore").strip().startswith("MIT License"):
+        missing.append("LICENSE(MIT)")
+    return (len(missing) == 0), ("OK" if not missing else f"missing exact disclaimer/MIT in {', '.join(missing)}")
 
 
 def _check_6_stage1_docs_and_tracked_config(target: Path) -> tuple[bool, str]:

@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 SkyLine ValScouter Contributors
+Copyright (c) 2026 Jim / SkyLine ValScouter Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,17 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-NOTICE REGARDING HACKATHON MATCH DATA AND THIRD-PARTY TRADEMARKS:
-This MIT License applies strictly to the original source code, documentation,
-and synthetic test fixtures authored for SkyLine ValScouter. No raw GRID match
-feeds, ability supplements, or metadata CSVs from cloud9esports/stl-hackathon-2026-grid-starter
-are distributed in this repository. Small aggregated demo statistics (strictly team/map aggregates with coarse n>=2
-sightline cells and 0 per-person stat rows)
-included solely for Hackathon Period judging demonstration remain subject to the
-Sky's The Limit 2026 Data License (§§2, 4(b), 6, 7), and public GRID-derived demo use
-ceases at the end of the Hackathon Period absent written organizer permission.
-Match data is provided by GRID.
-
-SkyLine ValScouter isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.

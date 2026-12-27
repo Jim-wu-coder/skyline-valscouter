@@ -262,9 +262,11 @@ def _collect_secret_scan_files(repo_root: Path = REPO_ROOT) -> tuple[list[Path],
 
 
 def check_riot_disclaimer_presence(repo_root: Path = REPO_ROOT) -> list[str]:
-    """Verify the full official Riot Games General Policies disclaimer appears in UI & docs."""
+    """Verify the full official Riot Games General Policies disclaimer appears in UI & docs,
+    and verify LICENSE remains a clean standard MIT License (for GitHub SPDX detection).
+    """
     errors: list[str] = []
-    for rel in ("web/index.html", "README.md", "LICENSE"):
+    for rel in ("web/index.html", "README.md", "NOTICE.md"):
         p = repo_root / rel
         if not p.is_file():
             errors.append(f"Missing file for Riot legal notice check: {rel}")
@@ -272,6 +274,18 @@ def check_riot_disclaimer_presence(repo_root: Path = REPO_ROOT) -> list[str]:
         text = " ".join(p.read_text(encoding="utf-8", errors="ignore").split())
         if RIOT_DISCLAIMER_EXACT not in text:
             errors.append(f"Full official Riot Games General Policies disclaimer missing in {rel}")
+
+    lic_path = repo_root / "LICENSE"
+    if not lic_path.is_file():
+        errors.append("Missing LICENSE file")
+    else:
+        lic_text = lic_path.read_text(encoding="utf-8", errors="ignore").strip()
+        if not lic_text.startswith("MIT License"):
+            errors.append("LICENSE must start with standard 'MIT License' header for GitHub SPDX detection")
+        if "Permission is hereby granted, free of charge" not in lic_text or 'THE SOFTWARE IS PROVIDED "AS IS"' not in lic_text:
+            errors.append("LICENSE missing standard MIT License body clauses")
+        if "Riot Games" in lic_text or "GRID" in lic_text:
+            errors.append("LICENSE must remain pure standard MIT text (move GRID/Riot notices to NOTICE.md so GitHub detects SPDX MIT)")
     return errors
 
 
