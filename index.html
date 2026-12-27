@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyLine ValScouter — 3D Utility Raycast &amp; Operator Economy Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='2' y='2' width='32' height='32' rx='8' fill='%230f172a' stroke='%2338bdf8' stroke-width='2'/%3E%3Cpath d='M8 25 L18 9 L28 25' fill='none' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='19' r='3.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Command Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <svg class="brand-mark" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="32" height="32" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+          <path d="M8 25 L18 9 L28 25" fill="none" stroke="url(#skyGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="18" cy="19" r="3.2" fill="#f59e0b" />
+          <path d="M18 19 L27 12" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.5 2.5" />
+        </svg>
+        <div class="brand-text">
+          <div class="brand-title">SKYLINE <span class="accent">VALSCOUTER</span></div>
+          <div class="brand-sub">VCT &amp; Game Changers · 3D Utility Raycast &amp; Operator Profiler</div>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Scouting Views">
+        <button class="tab-btn active" data-tab="utility" role="tab" aria-selected="true" id="tab-btn-utility">
+          3D Utility Raycast
+        </button>
+        <button class="tab-btn" data-tab="operator" role="tab" aria-selected="false" id="tab-btn-operator">
+          Operator Economy
+        </button>
+        <button class="tab-btn" data-tab="brief" role="tab" aria-selected="false" id="tab-btn-brief">
+          Counter-Strat Brief
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="source-pill" id="source-mode-pill">Loading...</span>
+        <button class="btn-outline" id="open-loader-btn" type="button">Load Custom JSON</button>
+      </div>
+    </header>
+
+    <!-- Unified Tactical Filter Ribbon -->
+    <section class="filter-ribbon" aria-label="Tactical Filters">
+      <div class="filter-controls">
+        <label class="filter-field">
+          <span class="filter-label">Team</span>
+          <select id="filter-team"></select>
+        </label>
+        <label class="filter-field">
+          <span class="filter-label">Map</span>
+          <select id="filter-map"></select>
+        </label>
+        <label class="filter-field">
+          <span class="filter-label">Side</span>
+          <select id="filter-side">
+            <option value="all">All Sides</option>
+            <option value="attacker">Attacker</option>
+            <option value="defender">Defender</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span class="filter-label">Agent</span>
+          <select id="filter-agent">
+            <option value="all">All Agents</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span class="filter-label">Economy</span>
+          <select id="filter-econ">
+            <option value="all">All Buys</option>
+            <option value="full_buy">Full Buy</option>
+            <option value="force_half">Force / Half</option>
+            <option value="eco">Eco</option>
+            <option value="pistol">Pistol</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="telemetry-badges">
+        <span class="hz-badge" id="hz-badge">5Hz · 200ms</span>
+        <span class="corpus-badge" id="corpus-badge">—</span>
+      </div>
+    </section>
+
+    <!-- Main Workspace Panels -->
+    <main class="workspace">
+      <!-- TAB 1: 3D UTILITY RAYCAST STUDIO -->
+      <section class="tab-panel active" id="panel-utility" role="tabpanel">
+        <div class="utility-grid">
+          <!-- Left: Interactive Procedural Tactical Canvas -->
+          <div class="card canvas-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="canvas-map-title">Tactical Raycast Map</h2>
+                <p class="card-subtitle" id="canvas-map-sub">Procedural GRID bounds topology (zero copyrighted map textures)</p>
+              </div>
+              <div class="layer-toggles">
+                <label class="toggle-chip"><input type="checkbox" id="layer-density" checked /> Contours</label>
+                <label class="toggle-chip"><input type="checkbox" id="layer-rays" checked /> 3D Rays</label>
+                <label class="toggle-chip"><input type="checkbox" id="layer-impacts" checked /> Landing Zones</label>
+                <label class="toggle-chip"><input type="checkbox" id="layer-op" checked /> Op Lanes</label>
+              </div>
+            </div>
+
+            <div class="canvas-stage">
+              <canvas id="tactical-canvas" width="760" height="480" aria-label="Interactive 3D utility raycast tactical canvas"></canvas>
+              <div class="canvas-legend">
+                <span class="legend-item"><i class="dot dot-atk"></i> Attacker Cast</span>
+                <span class="legend-item"><i class="dot dot-def"></i> Defender Cast</span>
+                <span class="legend-item"><i class="dot dot-lift"></i> High Win-Lift</span>
+                <span class="legend-item"><i class="dot dot-op"></i> Op Sightline</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 3D Telemetry Inspector & Ranked Clusters -->
+          <div class="inspector-col">
+            <div class="card telemetry-card" id="selected-cluster-card">
+              <div class="card-header compact">
+                <div>
+                  <h2 class="card-title" id="sel-title">Select a 3D Cluster</h2>
+                  <p class="card-subtitle" id="sel-sub">Click any cluster node or list row to inspect 3D aim elevation</p>
+                </div>
+                <span class="lift-pill" id="sel-lift-pill">+0.0% Lift</span>
+              </div>
+
+              <div class="telemetry-body">
+                <div class="pitch-widget">
+                  <svg id="pitch-gauge-svg" viewBox="0 0 120 76" width="116" height="72" aria-label="3D elevation pitch angle gauge">
+                    <path d="M 14 62 A 46 46 0 0 1 106 62" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round" />
+                    <line x1="60" y1="62" x2="102" y2="62" stroke="#334155" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <line id="pitch-needle" x1="60" y1="62" x2="98" y2="42" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="60" cy="62" r="4" fill="#38bdf8" />
+                    <text id="pitch-svg-label" x="60" y="22" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">+0.0°</text>
+                  </svg>
+                  <div class="pitch-caption" id="sel-z-label">Cast Z: 0.0m</div>
+                </div>
+
+                <div class="metric-mini-grid">
+                  <div class="mini-metric">
+                    <span class="mini-label">Cluster Casts</span>
+                    <span class="mini-val" id="sel-count">—</span>
+                  </div>
+                  <div class="mini-metric">
+                    <span class="mini-label">Avg Timing</span>
+                    <span class="mini-val" id="sel-time">—</span>
+                  </div>
+                  <div class="mini-metric">
+                    <span class="mini-label">15s Combat Conv.</span>
+                    <span class="mini-val" id="sel-k15">—</span>
+                  </div>
+                  <div class="mini-metric">
+                    <span class="mini-label">Gap Fallback Safe</span>
+                    <span class="mini-val" id="sel-quality">—</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card cluster-list-card">
+              <div class="card-header compact">
+                <h2 class="card-title">Ranked 3D Utility Clusters</h2>
+                <span class="count-chip" id="cluster-count-chip">0 clusters</span>
+              </div>
+              <div class="cluster-list" id="cluster-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: OPERATOR ECONOMY PROFILER -->
+      <section class="tab-panel" id="panel-operator" role="tabpanel">
+        <div class="kpi-row">
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Op Fielding (&ge;4,700 or Carry)</span>
+              <span class="risk-pill" id="op-risk-pill">LOW</span>
+            </div>
+            <div class="kpi-value" id="kpi-op-trigger">0.0%</div>
+            <div class="kpi-foot" id="kpi-op-rounds">0 / 0 eligible rounds</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Defense vs Attack Split</span></div>
+            <div class="kpi-value" id="kpi-op-split">0% / 0%</div>
+            <div class="kpi-foot" id="kpi-op-rate-sub">Overall round Op possession</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Op First-Kill Win Conv.</span></div>
+            <div class="kpi-value" id="kpi-op-fk-conv">0.0%</div>
+            <div class="kpi-foot" id="kpi-op-nofk-sub">0/0 qualifying rds</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Early-25s Op Picks</span></div>
+            <div class="kpi-value" id="kpi-op-early">0</div>
+            <div class="kpi-foot" id="kpi-op-total-kills">of 0 total Op kills</div>
+          </div>
+        </div>
+
+        <div class="operator-grid">
+          <div class="operator-left">
+            <div class="card">
+              <div class="card-header compact">
+                <div>
+                  <h2 class="card-title">Operator Possession Share by Pre-Buy Cash Tier</h2>
+                  <p class="card-subtitle">Classified strictly by pre-buy cash at freezetime start (includes carried Ops &amp; buys)</p>
+                </div>
+              </div>
+              <div class="bank-bars" id="op-bank-bars"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header compact">
+                <div>
+                  <h2 class="card-title" id="op-sniper-card-title">Team &amp; Map Aggregate Scope</h2>
+                  <p class="card-subtitle" id="op-sniper-card-sub">Public demo omits per-person stat rows by design</p>
+                </div>
+                <span class="scope-badge" id="op-sniper-scope-badge">TEAM/MAP ONLY</span>
+              </div>
+              <div class="aggregate-notice hidden" id="op-aggregate-notice">
+                <strong>Public Demo: Strictly Team &amp; Map Aggregates Only</strong> — Individual player rows are omitted by design under Riot's aggregate non-identifiable policy (<code>0</code> per-person rows in real GRID bundles). Load the <em>Synthetic Fixture</em> via <strong>Load Custom JSON</strong> to preview the per-player breakdown schema.
+              </div>
+              <div class="table-wrap" id="op-sniper-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Slot</th>
+                      <th>Agent</th>
+                      <th>Op Rds</th>
+                      <th>Field % (Elig.)</th>
+                      <th>Op Kills</th>
+                      <th>First Kills</th>
+                    </tr>
+                  </thead>
+                  <tbody id="op-sniper-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card op-radar-card">
+            <div class="card-header compact">
+              <div>
+                <h2 class="card-title">Repeated Operator Sightline Corridors (n &ge; 2)</h2>
+                <p class="card-subtitle">Coarse 4&times;4 cell centers &middot; crimson = contains &le;25s early pick &middot; amber = late-round only</p>
+              </div>
+              <span class="count-chip" id="op-corridor-count">0 lanes</span>
+            </div>
+            <div class="canvas-stage compact-stage">
+              <canvas id="op-canvas" width="540" height="330" aria-label="Operator sightline corridors radar"></canvas>
+              <div class="canvas-legend">
+                <span class="legend-item"><i class="dot dot-op"></i> Contains Early Pick (&le;25s)</span>
+                <span class="legend-item"><i class="dot dot-def"></i> Late-Round Only (&gt;25s)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TACTICAL COUNTER-STRAT BRIEFING -->
+      <section class="tab-panel" id="panel-brief" role="tabpanel">
+        <div class="brief-layout">
+          <div class="card brief-main-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="brief-header-title">60-Second Coach Timeout Brief</h2>
+                <p class="card-subtitle" id="brief-header-sub">Quantitative counter-protocols synthesized from 3D utility &amp; Op economy data</p>
+              </div>
+              <div class="brief-actions">
+                <button class="btn-outline" id="copy-brief-btn" type="button">Copy Markdown</button>
+                <button class="btn-primary" id="download-brief-btn" type="button">Export .md Playbook</button>
+              </div>
+            </div>
+            <div class="brief-cards" id="brief-cards"></div>
+          </div>
+
+          <div class="card compliance-card">
+            <div class="card-header compact">
+              <h2 class="card-title">Data Integrity &amp; Zero-Leak Provenance</h2>
+            </div>
+            <div class="provenance-list" id="provenance-list"></div>
+            <div class="legal-box">
+              <strong>Data &amp; Policy Scope Notice:</strong> Historical post-match pro-esports coaching demo under Sky's The Limit 2026 Data License &sect;&sect;2, 4(b), 6, 7 (Hackathon Period only; strictly team &amp; map aggregates; coarse n&ge;2 corridor cells; 0 per-person rows in real data; zero raw GRID events or Riot APIs). Match data provided by GRID.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="riot-legal-footer" role="contentinfo">
+      SkyLine ValScouter isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+    </footer>
+  </div>
+
+  <!-- Client-Side Local JSON Upload & Fixture Switcher Modal -->
+  <div class="modal-backdrop hidden" id="loader-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="card-title" id="modal-title">Client-Side Digest Loader (Zero Upload)</h2>
+        <button class="icon-close" id="close-loader-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-desc">
+        Load a locally generated SkyLine aggregate JSON digest directly into browser memory via <code>FileReader</code>. No match data ever leaves your machine.
+      </p>
+
+      <div class="drop-zone" id="drop-zone">
+        <p class="drop-title">Drop a SkyLine aggregate <code>.json</code> file here</p>
+        <p class="drop-sub">or choose a file from disk</p>
+        <input type="file" id="json-file-input" accept=".json,application/json" />
+        <label for="json-file-input" class="btn-primary">Choose Local JSON</label>
+      </div>
+
+      <div class="modal-presets">
+        <button class="btn-outline" id="load-real-demo-btn" type="button">Load Bundled Real GRID Aggregate</button>
+        <button class="btn-outline" id="load-synthetic-btn" type="button">Load Synthetic 5Hz Fixture</button>
+      </div>
+      <div class="modal-status" id="modal-status"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
