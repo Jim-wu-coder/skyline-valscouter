@@ -1,0 +1,42 @@
+# Sky's The Limit 2026 GRID Hackathon Data — PROPRIETARY, NEVER COMMIT!
+stl-hackathon-2026-grid-starter/
+grid_data*/
+raw_grid*/
+*grid_data*
+*.jsonl.zst
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.sqlite3
+*.duckdb
+
+# GRID metadata CSVs (never commit copies of meta/ or series.csv)
+meta/
+series.csv
+games.csv
+rosters.csv
+players.csv
+teams.csv
+tournaments.csv
+characters.csv
+
+# Local derived full reports / scratch caches
+local_reports/
+.cache/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+node_modules/
+dist/
+
+# Secrets / credentials (never commit)
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*token*

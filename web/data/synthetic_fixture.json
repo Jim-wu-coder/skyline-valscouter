@@ -1,0 +1,621 @@
+{
+  "schema_version": "1.0.0",
+  "source_mode": "synthetic_verification_fixture",
+  "is_synthetic": true,
+  "generated_at": "2026-12-27T00:00:00Z",
+  "license_notice": "100% synthetic verification fixture authored for SkyLine ValScouter. Contains zero GRID match data and zero real player statistics.",
+  "summary": {
+    "series_streamed_total": 4,
+    "series_processed": 4,
+    "valid_games_processed": 8,
+    "total_valid_maps_in_corpus": 1,
+    "displayed_games_covered": 8,
+    "rounds_processed": 176,
+    "ability_casts_3d_joined": 420,
+    "gap_exceeded_fallbacks": 6,
+    "kills_processed": 540,
+    "maps_covered": 1,
+    "teams_covered": 1,
+    "series_5hz": 4,
+    "series_1hz": 0,
+    "players_anonymized": true,
+    "aggregation_scope": "synthetic_full_preview",
+    "per_player_rows_published": 2,
+    "audit_counters": {
+      "candidate_casts": 420,
+      "joined_casts": 420,
+      "joined_ok": 414,
+      "gap_exceeded_fallbacks": 6,
+      "missing_after_fallbacks": 0,
+      "missing_before_fallbacks": 0,
+      "excluded_no_supplement_casts": 0,
+      "excluded_by_reason": {},
+      "economy_backfills_resolved": 0,
+      "default_cadence_fallbacks": 0,
+      "default_economy_fallbacks": 0,
+      "missing_supplement_games": 0,
+      "dropped_singleton_corridors": 0,
+      "displayed_profile_dropped_singletons": 0,
+      "unhandled_silent_fallbacks": 0
+    }
+  },
+  "maps": {
+    "vanguard-sim": {
+      "name": "vanguard-sim",
+      "display_name": "Vanguard Sim (Synthetic 5Hz)",
+      "games_analyzed": 8,
+      "grid_size": 16,
+      "density_grid": [
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          4,
+          5,
+          5,
+          4,
+          2,
+          1,
+          1,
+          2,
+          3,
+          4,
+          4,
+          3,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          6,
+          8,
+          8,
+          6,
+          3,
+          2,
+          1,
+          3,
+          5,
+          6,
+          6,
+          5,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          7,
+          9,
+          9,
+          7,
+          4,
+          2,
+          2,
+          4,
+          6,
+          8,
+          8,
+          6,
+          4,
+          2
+        ],
+        [
+          2,
+          3,
+          6,
+          8,
+          8,
+          6,
+          3,
+          2,
+          2,
+          4,
+          6,
+          8,
+          8,
+          6,
+          4,
+          2
+        ],
+        [
+          1,
+          2,
+          4,
+          5,
+          5,
+          4,
+          2,
+          3,
+          3,
+          3,
+          5,
+          6,
+          6,
+          5,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          3,
+          3,
+          2,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          3,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          2,
+          3,
+          5,
+          6,
+          6,
+          5,
+          3,
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          4,
+          6,
+          7,
+          7,
+          6,
+          4,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          6,
+          5,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          4,
+          4,
+          4,
+          4,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "plant_zones": [
+        {
+          "label": "Site A",
+          "nx": 0.24,
+          "ny": 0.27,
+          "share": 0.56
+        },
+        {
+          "label": "Site B",
+          "nx": 0.74,
+          "ny": 0.29,
+          "share": 0.44
+        }
+      ],
+      "bounds_span": {
+        "width_m": 124.0,
+        "height_m": 118.0
+      }
+    }
+  },
+  "teams": [
+    {
+      "team_id": "syn-01",
+      "team_name": "Apex Synthetic GC (5Hz Upload Demo)",
+      "circuit": "Synthetic 5Hz Benchmark",
+      "series_count": 4,
+      "games_count": 8,
+      "sampling_rate": "5Hz",
+      "maps": [
+        "vanguard-sim"
+      ]
+    }
+  ],
+  "utility_clusters": [
+    {
+      "team_id": "syn-01",
+      "team_name": "Apex Synthetic GC (5Hz Upload Demo)",
+      "map": "vanguard-sim",
+      "side": "attacker",
+      "agent": "sova",
+      "ability": "recon-bolt",
+      "archetype": "projectile_info",
+      "slot": "ABILITY_2",
+      "econ_tier": "full_buy",
+      "count": 14,
+      "cast": {
+        "nx": 0.34,
+        "ny": 0.68,
+        "z_m": 2.4
+      },
+      "target": {
+        "nx": 0.25,
+        "ny": 0.28
+      },
+      "aim_vec": {
+        "x": -0.24,
+        "y": -0.91,
+        "z": 0.34
+      },
+      "pitch_deg": 19.9,
+      "avg_round_time_s": 14.2,
+      "sector": "South-West",
+      "round_win_rate": 0.714,
+      "win_lift": 0.184,
+      "kill_15s_rate": 0.643,
+      "fk_15s_rate": 0.429,
+      "hz_5_ratio": 1.0,
+      "gap_fallback_count": 1
+    },
+    {
+      "team_id": "syn-01",
+      "team_name": "Apex Synthetic GC (5Hz Upload Demo)",
+      "map": "vanguard-sim",
+      "side": "defender",
+      "agent": "omen",
+      "ability": "paranoia",
+      "archetype": "projectile_info",
+      "slot": "ABILITY_1",
+      "econ_tier": "full_buy",
+      "count": 11,
+      "cast": {
+        "nx": 0.71,
+        "ny": 0.34,
+        "z_m": 1.8
+      },
+      "target": {
+        "nx": 0.62,
+        "ny": 0.58
+      },
+      "aim_vec": {
+        "x": -0.35,
+        "y": 0.93,
+        "z": -0.05
+      },
+      "pitch_deg": -2.9,
+      "avg_round_time_s": 22.8,
+      "sector": "North-East",
+      "round_win_rate": 0.636,
+      "win_lift": 0.106,
+      "kill_15s_rate": 0.545,
+      "fk_15s_rate": 0.273,
+      "hz_5_ratio": 1.0,
+      "gap_fallback_count": 0
+    },
+    {
+      "team_id": "syn-01",
+      "team_name": "Apex Synthetic GC (5Hz Upload Demo)",
+      "map": "vanguard-sim",
+      "side": "attacker",
+      "agent": "viper",
+      "ability": "toxic-screen",
+      "archetype": "vision_control",
+      "slot": "ABILITY_2",
+      "econ_tier": "force_half",
+      "count": 9,
+      "cast": {
+        "nx": 0.52,
+        "ny": 0.64,
+        "z_m": 1.1
+      },
+      "target": {
+        "nx": 0.72,
+        "ny": 0.31
+      },
+      "aim_vec": {
+        "x": 0.52,
+        "y": -0.85,
+        "z": 0.04
+      },
+      "pitch_deg": 2.3,
+      "avg_round_time_s": 9.6,
+      "sector": "Mid-Control",
+      "round_win_rate": 0.667,
+      "win_lift": 0.137,
+      "kill_15s_rate": 0.444,
+      "fk_15s_rate": 0.222,
+      "hz_5_ratio": 1.0,
+      "gap_fallback_count": 1
+    }
+  ],
+  "operator_profiles": [
+    {
+      "team_id": "syn-01",
+      "team_name": "Apex Synthetic GC (5Hz Upload Demo)",
+      "map": "vanguard-sim",
+      "total_rounds": 176,
+      "op_rounds": 34,
+      "op_carry_rounds": 11,
+      "op_round_rate": 0.193,
+      "op_eligible_rounds": 62,
+      "op_fielded_when_eligible": 34,
+      "op_fielding_prob": 0.548,
+      "attack_op_rate": 0.114,
+      "defense_op_rate": 0.273,
+      "op_fk_rounds": 16,
+      "op_fk_wins": 13,
+      "op_nofk_rounds": 18,
+      "op_nofk_wins": 8,
+      "op_fk_rate": 0.471,
+      "op_fk_round_win_rate": 0.812,
+      "op_nofk_round_win_rate": 0.444,
+      "op_total_kills": 41,
+      "op_early_kills": 19,
+      "risk_level": "CRITICAL",
+      "bank_curve": [
+        {
+          "tier": "lt_3900",
+          "label": "< 3,900",
+          "samples": 240,
+          "op_rate": 0.012
+        },
+        {
+          "tier": "3900_4699",
+          "label": "3,900 \u2013 4,699",
+          "samples": 118,
+          "op_rate": 0.034
+        },
+        {
+          "tier": "4700_5999",
+          "label": "4,700 \u2013 5,999",
+          "samples": 88,
+          "op_rate": 0.261
+        },
+        {
+          "tier": "gte_6000",
+          "label": ">= 6,000",
+          "samples": 74,
+          "op_rate": 0.486
+        }
+      ],
+      "top_snipers": [
+        {
+          "player": "Synthetic Slot A",
+          "agent": "jett",
+          "op_rounds": 24,
+          "eligible_rounds": 44,
+          "op_fielded_when_eligible": 24,
+          "op_carry_rounds": 8,
+          "op_transfer_rounds": 0,
+          "op_fielding_rate": 0.545,
+          "op_kills": 30,
+          "op_first_kills": 12
+        },
+        {
+          "player": "Synthetic Slot B",
+          "agent": "chamber",
+          "op_rounds": 10,
+          "eligible_rounds": 18,
+          "op_fielded_when_eligible": 10,
+          "op_carry_rounds": 3,
+          "op_transfer_rounds": 0,
+          "op_fielding_rate": 0.556,
+          "op_kills": 11,
+          "op_first_kills": 4
+        }
+      ],
+      "dropped_singleton_corridors_in_profile": 0,
+      "sightline_corridors": [
+        {
+          "origin": {
+            "nx": 0.28,
+            "ny": 0.29
+          },
+          "target": {
+            "nx": 0.34,
+            "ny": 0.59
+          },
+          "kills": 14,
+          "early_kills": 9,
+          "first_kills": 7,
+          "side": "defender",
+          "sector": "North-West"
+        },
+        {
+          "origin": {
+            "nx": 0.73,
+            "ny": 0.32
+          },
+          "target": {
+            "nx": 0.67,
+            "ny": 0.61
+          },
+          "kills": 10,
+          "early_kills": 6,
+          "first_kills": 4,
+          "side": "defender",
+          "sector": "North-East"
+        }
+      ]
+    }
+  ],
+  "counter_briefs": [
+    {
+      "team_id": "syn-01",
+      "team_name": "Apex Synthetic GC (5Hz Upload Demo)",
+      "map": "vanguard-sim",
+      "actions": [
+        {
+          "priority": "P1",
+          "category": "UTILITY_DENIAL",
+          "headline": "Disrupt Attacker Sova recon-bolt in South-West",
+          "evidence": "14 clustered 3D casts | +18.4 pp round-win diff vs map baseline | 64% 15s combat conversion | pitch +19.9 deg",
+          "protocol": "Pre-break Sova recon at 14s and counter-flash South-West choke before A-site hit.",
+          "confidence": "HIGH",
+          "cluster_ref": {
+            "side": "attacker",
+            "agent": "sova",
+            "ability": "recon-bolt",
+            "sector": "South-West",
+            "count": 14
+          }
+        },
+        {
+          "priority": "P1",
+          "category": "OPERATOR_COUNTER",
+          "headline": "Operator Alert (CRITICAL): Counter Apex Synthetic GC team Operator setups on Vanguard Sim (>= 4,700 or carry)",
+          "evidence": "54.8% Operator fielding rate when eligible (34/62 eligible rds) | Defense rate 27.3% | 81% win conv on Op FK (13/16 rds)",
+          "protocol": "Mandatory drone/jump-spot North-West lane during first 25s whenever opponent has >= 4,700 credits or carries an Operator.",
+          "confidence": "HIGH"
+        }
+      ]
+    }
+  ]
+}
